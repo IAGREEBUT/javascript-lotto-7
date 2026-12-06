@@ -1,3 +1,95 @@
+# Week 3: Lotto
+
+---
+
+## 1. Feature Implementation List
+
+---
+
+### 1. Receive User Input
+- Receive the purchase amount for lottery tickets.
+
+### 2. Calculate and Display the Total Number of Purchased Tickets
+- Calculate the total number of lottery tickets based on the purchase amount.
+- Display the number of purchased tickets.
+
+### 3. Generate Random Numbers for Purchased Tickets
+- Generate 6 random numbers for each purchased lottery ticket.
+- Sort the numbers in ascending order and store them.
+- Display all purchased lottery numbers.
+
+### 4. Receive Winning Numbers
+
+### 5. Receive the Bonus Number
+
+### 6. Calculate Winning Statistics
+
+- Create an array of length 8, where each index represents the number of matching numbers.
+  - Index `6` represents 2nd place.
+  - Index `7` represents 1st place.
+- Iterate through all purchased lottery tickets:
+  - Count the number of matching numbers in each ticket.
+  - Increment the value at `array[matchingCount]`.
+  - If 5 numbers match, check whether the bonus number also matches.
+  - If all 6 numbers match, increment the value at index `7`.
+
+### 7. Calculate the Return Rate
+
+- Use the array to calculate the total prize money.
+  - Index `7` represents 1st place.
+  - Index `3` represents 5th place.
+- Calculate the return rate by dividing the total prize money by the purchase amount.
+- Round the result to two decimal places.
+
+---
+
+## 2. Edge Cases & Input Validation
+
+### 1. Lottery Purchase Amount
+- The purchase amount must be in increments of 1,000 KRW.
+- The input must be a positive integer (`/^[1-9]\d*$/`).
+- The maximum value must not exceed the JavaScript `Number.MAX_SAFE_INTEGER` range.
+
+### 3. Generate Random Numbers for Purchased Tickets
+- Verify that each lottery ticket contains exactly 6 numbers.
+- Verify that there are no duplicate numbers within a ticket.
+
+### 4. Winning Number Input
+- Verify that exactly 6 winning numbers are entered.
+- Verify that all numbers are positive integers (`/^[1-9]\d*$/`).
+- Verify that all winning numbers are within the valid range (integers from 1 to 45).
+- Verify that there are no duplicate numbers.
+
+### 5. Bonus Number Input
+- Verify that the bonus number is a positive integer.
+- Verify that the bonus number is within the valid range (1–45).
+- Verify that the bonus number does not duplicate any of the winning numbers.
+
+---
+
+## 3. Challenges & Design Considerations
+
+- **Improving Unit Test Coverage**
+  - I expanded the unit tests compared to the previous assignment, where I felt my test coverage was insufficient.
+  - I particularly focused on input validation, as I realized that my previous implementation did not thoroughly cover all validation cases.
+  - I spent considerable time reviewing validation conditions and their execution order, and wrote more comprehensive unit tests to verify these cases.
+
+- **Constant Management**
+  - I aimed to replace hardcoded values with constants wherever possible.
+  - To improve readability and make their purposes clear, I grouped related constants by category within `constant.js`.
+
+- **Separation of Responsibilities**
+  - I carefully considered which objects and classes should be responsible for each task.
+  - I went through multiple refactoring iterations to establish clear responsibilities while avoiding unnecessary class proliferation.
+
+During this assignment, I found that there were more edge cases and implementation details than I had initially expected, making it more challenging to keep the code clean and well-structured.
+
+As the number of functions and code components increased, separating responsibilities also became increasingly difficult.
+
+Although there is still room for improvement, I would appreciate any feedback on my implementation and design decisions.
+
+</br></br>
+
 # [3주차] 로또
 
 ----
